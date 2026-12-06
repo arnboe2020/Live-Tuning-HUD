@@ -14,6 +14,16 @@ namespace LiveTuningHUD.Models
     }
 
     /// <summary>
+    /// Size presets for the Live Tuning HUD window in MSCLoader settings.
+    /// </summary>
+    public enum HudSizePreset
+    {
+        Compact = 0, // Smallest footprint (320px wide)
+        Normal = 1,  // Balanced default (400px wide)
+        Large = 2    // Spacious view (480px wide)
+    }
+
+    /// <summary>
     /// Live snapshot of Satsuma engine, drivetrain, electrical, and suspension telemetry.
     /// Purely read-only data structure updated each frame by VehicleTuningManager.
     /// </summary>

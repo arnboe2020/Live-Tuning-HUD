@@ -31,6 +31,7 @@ namespace LiveTuningHUD
         // User Settings & Direct Actions
         private SettingsCheckBox checkUpdatesSetting;
         private SettingsCheckBox startInPowerModeSetting;
+        private SettingsSlider sizePresetSlider;
 
         // Core Managers and GUI Windows
         private readonly VehicleTuningManager tuningManager = new VehicleTuningManager();
@@ -55,17 +56,20 @@ namespace LiveTuningHUD
 
         private void Mod_Settings()
         {
-            // 1. Keybinds in MSCLoader settings (returns SettingsKeybind; poll via .GetKeybindDown() on the variable)
+            // 1. Keybinds in MSCLoader settings
             tuningHudBind = Keybind.Add("ToggleTuningHUD", "Toggle Live Tuning HUD", KeyCode.F9, KeyCode.None);
             strutGuideBind = Keybind.Add("ToggleStrutGuide", "Toggle Rally Strut Guide", KeyCode.F10, KeyCode.None);
             switchModeBind = Keybind.Add("SwitchModeKey", "Switch Tuning Mode Keybind (Inspection/Race)", KeyCode.F8, KeyCode.None);
             lockScreenBind = Keybind.Add("LockScreenKey", "Lock Screen & Move Menu Keybind (Unlock Cursor)", KeyCode.LeftAlt, KeyCode.None);
 
-            // 2. Direct action buttons in MSCLoader settings (correct MSCLoader 2-param overload: text, Action)
+            // 2. Direct action buttons in MSCLoader settings
             Settings.AddButton("Switch Tuning Mode: Inspection / Race", new Action(OnSwitchModeClicked));
             Settings.AddButton("Toggle Screen Lock & Move Menu", new Action(OnLockScreenClicked));
 
-            // 3. Mod Preferences
+            // 3. HUD Size Preset Slider / Dropdown or Slider (0 = Compact, 1 = Normal, 2 = Large)
+            sizePresetSlider = Settings.AddSlider("HudSizePreset", "HUD Size (0: Compact, 1: Normal, 2: Large)", 0f, 2f, 0f, OnSizePresetChanged);
+
+            // 4. Mod Preferences
             checkUpdatesSetting = Settings.AddCheckBox(
                 "CheckUpdates",
                 "Check for updates on launch (Non-intrusive)",
@@ -82,6 +86,7 @@ namespace LiveTuningHUD
         private void Mod_SettingsLoaded()
         {
             OnPowerModeSettingChanged();
+            OnSizePresetChanged();
         }
 
         private void OnUpdateSettingChanged()
@@ -97,6 +102,18 @@ namespace LiveTuningHUD
         private void OnLockScreenClicked()
         {
             ToggleMoveMenu();
+        }
+
+        private void OnSizePresetChanged()
+        {
+            if (sizePresetSlider != null && tuningWindow != null)
+            {
+                int val = Mathf.RoundToInt(sizePresetSlider.GetValue());
+                HudSizePreset preset = HudSizePreset.Compact;
+                if (val == 1) preset = HudSizePreset.Normal;
+                else if (val >= 2) preset = HudSizePreset.Large;
+                tuningWindow.SetSizePreset(preset);
+            }
         }
 
         private void OnPowerModeSettingChanged()
