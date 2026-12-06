@@ -19,16 +19,16 @@ namespace LiveTuningHUD
         // MSCLoader Mod Metadata - Single source of truth for mod version
         public override string ID => "LiveTuningHUD";
         public override string Name => "Live Tuning HUD";
-        public override string Author => "ELS";
+        public override string Author => "arnboe2020";
         public override string Version => "1.0.1";
 
-        // MSCLoader Keybinds (all configurable in MSCLoader Mod Settings menu)
+        // MSCLoader SettingsKeybind instances (configurable in MSCLoader Mod Settings menu)
         private SettingsKeybind tuningHudBind;
         private SettingsKeybind strutGuideBind;
-        private SettingsKeybind moveMenuBind;
         private SettingsKeybind switchModeBind;
+        private SettingsKeybind lockScreenBind;
 
-        // User Settings
+        // User Settings & Direct Actions
         private SettingsCheckBox checkUpdatesSetting;
         private SettingsCheckBox startInPowerModeSetting;
 
@@ -55,12 +55,17 @@ namespace LiveTuningHUD
 
         private void Mod_Settings()
         {
-            // Keybinds registered into MSCLoader's settings menu
-            tuningHudBind = Keybind.Add("ToggleTuningHUD", "Toggle Live Tuning HUD", KeyCode.F9);
-            strutGuideBind = Keybind.Add("ToggleStrutGuide", "Toggle Rally Strut Guide", KeyCode.F10);
-            moveMenuBind = Keybind.Add("MoveMenuBind", "Unlock Cursor / Lock Character to Move Menu", KeyCode.LeftAlt);
-            switchModeBind = Keybind.Add("SwitchModeBind", "Quick Switch Tuning Mode (Inspection/Race)", KeyCode.F8);
+            // 1. Keybinds in MSCLoader settings (returns SettingsKeybind; poll via .GetKeybindDown() on the variable)
+            tuningHudBind = Keybind.Add("ToggleTuningHUD", "Toggle Live Tuning HUD", KeyCode.F9, KeyCode.None);
+            strutGuideBind = Keybind.Add("ToggleStrutGuide", "Toggle Rally Strut Guide", KeyCode.F10, KeyCode.None);
+            switchModeBind = Keybind.Add("SwitchModeKey", "Switch Tuning Mode Keybind (Inspection/Race)", KeyCode.F8, KeyCode.None);
+            lockScreenBind = Keybind.Add("LockScreenKey", "Lock Screen & Move Menu Keybind (Unlock Cursor)", KeyCode.LeftAlt, KeyCode.None);
 
+            // 2. Direct action buttons in MSCLoader settings (correct MSCLoader 2-param overload: text, Action)
+            Settings.AddButton("Switch Tuning Mode: Inspection / Race", new Action(OnSwitchModeClicked));
+            Settings.AddButton("Toggle Screen Lock & Move Menu", new Action(OnLockScreenClicked));
+
+            // 3. Mod Preferences
             checkUpdatesSetting = Settings.AddCheckBox(
                 "CheckUpdates",
                 "Check for updates on launch (Non-intrusive)",
@@ -82,6 +87,16 @@ namespace LiveTuningHUD
         private void OnUpdateSettingChanged()
         {
             // Settings hook called when player toggles checkbox in MSCLoader menu
+        }
+
+        private void OnSwitchModeClicked()
+        {
+            tuningManager.ToggleGoalMode();
+        }
+
+        private void OnLockScreenClicked()
+        {
+            ToggleMoveMenu();
         }
 
         private void OnPowerModeSettingChanged()
@@ -139,7 +154,7 @@ namespace LiveTuningHUD
 
         private void Mod_Update()
         {
-            // Toggle HUD on F9
+            // Toggle HUD on rebindable keybind (F9 default)
             if (tuningHudBind != null && tuningHudBind.GetKeybindDown())
             {
                 tuningWindow.IsOpen = !tuningWindow.IsOpen;
@@ -149,7 +164,7 @@ namespace LiveTuningHUD
                 }
             }
 
-            // Toggle Strut Guide on F10
+            // Toggle Strut Guide on rebindable keybind (F10 default)
             if (strutGuideBind != null && strutGuideBind.GetKeybindDown())
             {
                 strutGuideWindow.IsOpen = !strutGuideWindow.IsOpen;
@@ -159,16 +174,15 @@ namespace LiveTuningHUD
                 }
             }
 
-            // Quick toggle mode on F8
+            // Quick toggle mode on rebindable keybind (F8 default)
             if (switchModeBind != null && switchModeBind.GetKeybindDown())
             {
                 tuningManager.ToggleGoalMode();
             }
 
-            // Keybind to unlock cursor and lock character to move menus
-            if (moveMenuBind != null && moveMenuBind.GetKeybindDown())
+            // Keybind to unlock cursor and lock character to move menus (LeftAlt default)
+            if (lockScreenBind != null && lockScreenBind.GetKeybindDown())
             {
-                // Only toggle if at least one window is open
                 if (tuningWindow.IsOpen || strutGuideWindow.IsOpen)
                 {
                     ToggleMoveMenu();

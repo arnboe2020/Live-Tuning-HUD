@@ -5,3 +5,11 @@ C:\Users\arnbo\Documents\GitHub\msc live tuning hud\obj\Debug\LiveTuningHUD.Gene
 C:\Users\arnbo\Documents\GitHub\msc live tuning hud\obj\Debug\LiveTuningHUD.csproj.CoreCompileInputs.cache
 C:\Users\arnbo\Documents\GitHub\msc live tuning hud\obj\Debug\LiveTuningHUD.dll
 C:\Users\arnbo\Documents\GitHub\msc live tuning hud\obj\Debug\LiveTuningHUD.pdb
+C:\Users\arnbo\Documents\GitHub\Live Tuning HUD\obj\Debug\LiveTuningHUD.csproj.AssemblyReference.cache
+C:\Users\arnbo\Documents\GitHub\Live Tuning HUD\obj\Debug\LiveTuningHUD.GeneratedMSBuildEditorConfig.editorconfig
+C:\Users\arnbo\Documents\GitHub\Live Tuning HUD\obj\Debug\LiveTuningHUD.csproj.CoreCompileInputs.cache
+C:\Users\arnbo\Documents\GitHub\Live Tuning HUD\obj\Debug\LiveTuningHUD.sourcelink.json
+C:\Users\arnbo\Documents\GitHub\Live Tuning HUD\obj\Debug\LiveTuningHUD.dll
+C:\Users\arnbo\Documents\GitHub\Live Tuning HUD\obj\Debug\LiveTuningHUD.pdb
+C:\Users\arnbo\Documents\GitHub\Live Tuning HUD\bin\Debug\LiveTuningHUD.dll
+C:\Users\arnbo\Documents\GitHub\Live Tuning HUD\bin\Debug\LiveTuningHUD.pdb
