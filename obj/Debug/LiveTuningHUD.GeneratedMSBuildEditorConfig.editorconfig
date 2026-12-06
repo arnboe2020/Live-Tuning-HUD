@@ -1,0 +1,8 @@
+is_global = true
+build_property.RootNamespace = LiveTuningHUD
+build_property.ProjectDir = C:\Users\arnbo\Documents\GitHub\Live Tuning HUD\
+build_property.EnableComHosting = 
+build_property.EnableGeneratedComInterfaceComImportInterop = 
+build_property.CsWinRTUseWindowsUIXamlProjections = false
+build_property.EffectiveAnalysisLevelStyle = 
+build_property.EnableCodeStyleSeverity = 

@@ -1,0 +1,10 @@
+{
+  "dotnet.defaultSolution": "LiveTuningHUD.sln",
+  "omnisharp.defaultLaunchSolution": "LiveTuningHUD.sln",
+  "omnisharp.useModernNet": false,
+  "csharp.format.enable": true,
+  "files.exclude": {
+    "**/bin": true,
+    "**/obj": true
+  }
+}
